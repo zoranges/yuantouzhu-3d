@@ -1,0 +1,9 @@
+长春桥 ｜ 石面材质
+
+patina.jpg — Concrete Floor Worn 02, Dimitrios Savva, Poly Haven, CC0.
+https://polyhaven.com/a/concrete_floor_worn_02
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_02/concrete_floor_worn_02_diff_1k.jpg
+https://polyhaven.com/license
+
+仅提取表面的颗粒、凹坑与磨耗明暗，叠加在程序构建的石阶、桥身和栏杆上。
+不是长春桥实地扫描。造型参考见 ../heritage/references.txt。

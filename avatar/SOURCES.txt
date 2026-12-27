@@ -1,0 +1,29 @@
+Realistic visitor for the Yuantouzhu tour
+
+Microsoft Rocketbox Avatar Library, copyright (c) 2020 Microsoft.
+MIT license, reproduced in LICENSE.txt.
+https://github.com/microsoft/Microsoft-Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE.md
+
+Source tree 0943055db6ec570bcef9f2c8b41c9e5467c808f9
+Assets/Avatars/Adults/Male_Adult_10/Export/Male_Adult_10.fbx
+Assets/Avatars/Adults/Male_Adult_10/Textures/m024_body_color.tga
+Assets/Avatars/Adults/Male_Adult_10/Textures/m024_body_normal.tga
+Assets/Avatars/Adults/Male_Adult_10/Textures/m024_head_color.tga
+Assets/Avatars/Adults/Male_Adult_10/Textures/m024_head_normal.tga
+Assets/Avatars/Adults/Male_Adult_10/Textures/m024_opacity_color.tga
+Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx
+Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_03.max.fbx
+Assets/Animations/all_animations_max_motextr_xy/m_run_neutral_02.max.fbx
+
+Adapted for the web with FBX2glTF. Converted and compacted textures, remapped
+PBR materials and hair opacity, merged animations by matching bones, removed
+horizontal root motion, and embedded all resources in visitor.glb.
+
+Portrait edition v4.1
+The viewer keeps the body, jacket, skeleton and animation clips from the GLB.
+It replaces the two original head meshes with the project's new sculpt.
+One continuous skin mesh extends from the skull to the animated knit collar.
+front.png is a projection texture made
+with built-in ImageGen using the supplied character reference. The side and
+back geometry are inferred. See scripts/visitor-prompt.md in the source.
