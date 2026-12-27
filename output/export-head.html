@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>头部模型导出</title>
+  <link rel="icon" href="/mark.svg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.6 system-ui,sans-serif;color:#182827;background:#c7d5d6}
+    canvas{display:block;width:100vw;height:100dvh;touch-action:none}
+    footer{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#fffffff2;border-radius:14px;padding:10px 14px;width:max-content;max-width:96vw}
+    a{padding:8px 14px;background:#164a40;color:white;border-radius:8px;text-decoration:none;white-space:nowrap}
+    @media(max-width:640px){footer{font-size:12px;gap:8px}}
+  </style>
+</head>
+<body>
+<canvas id="preview"></canvas>
+<footer>
+  <span id="status" role="status">正在烘焙头部纹理并回读 GLB…</span>
+  <a id="download" hidden download="visitor-head.glb">下载 GLB</a>
+</footer>
+<script type="module">
+  import * as T from 'three'
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+  import { exportHead, validateHeadSize } from '/scripts/export-head.js'
+
+  const status=document.querySelector('#status')
+  const link=document.querySelector('#download')
+  async function prepare() {
+    const renderer=new T.WebGLRenderer({canvas:document.querySelector('#preview'),antialias:true})
+    renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+    const {buffer,parts}=await exportHead(renderer)
+    const {scene:head}=await new GLTFLoader().parseAsync(buffer,'')
+    const bounds=new T.Box3().setFromObject(head)
+    const size=bounds.getSize(new T.Vector3())
+    validateHeadSize(size)
+    let meshes=0
+    head.traverse(m=>{
+      if(!m.isMesh)return
+      meshes++
+      const mat=m.material
+      if(!mat.isMeshStandardMaterial||mat.map?.colorSpace!==T.SRGBColorSpace)throw new Error(m.name+' 缺少 sRGB 纹理。')
+      if(mat.name==='Parted hair'&&!mat.transparent)throw new Error('发壳缺少渐变透明度。')
+    })
+    if(meshes!==parts.length)throw new Error('回读网格数量不符。')
+    const scene=new T.Scene()
+    scene.background=new T.Color(0xc7d5d6)
+    const light=new T.DirectionalLight(0xfff6ed,1.75)
+    light.position.set(-.45,.5,1)
+    scene.add(head,light,new T.HemisphereLight(0xf3f9ff,0xffeee5,2.12))
+    const camera=new T.PerspectiveCamera(25,1,.01,8)
+    const controls=new OrbitControls(camera,renderer.domElement)
+    bounds.getCenter(controls.target)
+    controls.minDistance=.22
+    controls.maxDistance=2
+    const draw=()=>renderer.render(scene,camera)
+    function frame() {
+      const theta=Number(location.hash.slice(1))*Math.PI/180||0
+      const distance=.79*Math.max(1,size.y/.245)/Math.min(1,camera.aspect*1.16)
+      camera.position.set(Math.sin(theta)*distance,0,Math.cos(theta)*distance).add(controls.target)
+      controls.update()
+      draw()
+    }
+    function resize() {
+      const {clientWidth:w,clientHeight:h}=renderer.domElement
+      renderer.setSize(w,h,false)
+      camera.aspect=w/h
+      camera.updateProjectionMatrix()
+      frame()
+    }
+    controls.addEventListener('change',draw)
+    window.addEventListener('hashchange',frame)
+    window.addEventListener('resize',resize)
+    resize()
+    window.exportReport={parts,bytes:buffer.byteLength,sizeMetres:size.toArray(),meshes}
+    window.headGLB=buffer
+    link.href=URL.createObjectURL(new Blob([buffer],{type:'model/gltf-binary'}))
+    link.hidden=false
+    status.textContent='GLB 回读预览 · '+meshes+' 个网格 · '+(buffer.byteLength/1048576).toFixed(2)+' MiB'
+    document.title='Head GLB ready'
+    return buffer
+  }
+  window.exportReady=prepare().catch(error=>{
+    status.textContent=error.message
+    document.title='Head GLB failed'
+    throw error
+  })
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6ee">
+  <title>云游鼋头渚 · 实机操作演示</title>
+  <link rel="icon" href="../mark.svg">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f7f6ee; color: #143e37; font: 16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif }
+    main { width: min(1080px, 92vw); margin: 0 auto; padding: clamp(18px,4vh,44px) 0 }
+    header, footer, h1, nav { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+    header, footer { justify-content:space-between }
+    h1 { margin:0; font: bold clamp(22px,3vw,32px)/1.4 "Songti SC",SimSun,serif; gap:12px; letter-spacing:.07em }
+    h1 img { width:1.5em }
+    small { color:#a43a27; font: normal 14px/1.4 "Microsoft YaHei",sans-serif; letter-spacing:.1em }
+    a { color: #15594f; text-underline-offset:5px; text-decoration-thickness:1px }
+    a:hover { color:#a43a27 }
+    .start { background:#154f47; color:white; padding:10px 22px; border-radius:25px; text-decoration:none }
+    .start:hover { color:white; background:#1a685c }
+    video { display:block; width:100%; aspect-ratio:16/9; margin:20px auto; background:#112421; border-radius:10px; box-shadow:0 8px 24px #163e3720 }
+    footer { color:#49615b; font-size:14px }
+    @media (max-width:580px) {
+      main { width:94vw }
+      header { gap:12px }
+      h1 { gap:7px }
+      small { display:block; width:100%; padding-left:40px; font-size:12px }
+      h1 { flex:1; max-width:200px }
+      .start { font-size:14px; padding:9px 15px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img src="../mark.svg" alt="">云游鼋头渚<small>实机操作演示</small></h1>
+      <a class="start" href="../">进入云游 →</a>
+    </header>
+    <video controls playsinline preload="metadata" poster="./poster.jpg" src="./controls.mp4"
+           aria-label="18 秒实机演示，展示从长春桥步行、使用喷气背包升空、转向和降落，含环境和操作音效">
+      <a href="./controls.mp4">直接观看实机演示</a>
+    </video>
+    <footer>
+      <span>长春桥步行与喷气飞行　·　18 秒　·　1080p 立体声</span>
+      <nav aria-label="相关链接">
+        <a download="云游鼋头渚-实机演示.mp4" href="./controls.mp4">下载视频</a>
+        <a href="https://github.com/zoranges/yuantouzhu-3d">GitHub 项目</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

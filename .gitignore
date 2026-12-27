@@ -1,0 +1,14 @@
+node_modules/
+dist/
+output/
+.playwright-cli/
+*.zip
+*.log
+/*.mp4
+.env*
+*.pem
+*.key
+__pycache__/
+.DS_Store
+Thumbs.db
+*.dat

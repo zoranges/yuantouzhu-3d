@@ -1,0 +1,317 @@
+% !TEX program = xelatex
+% Run XeLaTeX, BibTeX, XeLaTeX, XeLaTeX. Anonymous review manuscript.
+\documentclass[a4paper,UTF8,zihao=5,fontset=fandol]{ctexart}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=5.5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,caption,subcaption,fancyhdr,tikz,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={云游鼋头渚},pdfsubject={少量素材条件下的 AI 辅助三维景区建模与导览},pdfauthor={},pdfcreator={XeLaTeX},pdfkeywords={无锡，鼋头渚，三维建模，生成式人工智能，数字文旅}}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\graphicspath{{assets/}}
+\linespread{1}
+\newcommand{\sz}[2]{\fontsize{#1pt}{#2pt}\selectfont}
+\newcommand{\bodyfont}{\sz{10.8}{17.8}\setlength{\parindent}{2em}}
+\newcommand{\incite}[1]{\textsuperscript{\citep{#1}}}
+\newcommand{\noteline}[1]{\par\vspace{3pt}\noindent\parbox{\linewidth}{\sz{9}{13.2}注\quad #1}\par}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sz{9}{12}\songti 云游鼋头渚}
+\fancyhead[R]{\sz{9}{12}\songti 三维景区建模与导览\quad 匿名评审稿}
+\fancyfoot[C]{\sz{10}{12}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{0pt}
+\ctexset{
+ section={format=\raggedright\heiti\bfseries\sz{14.3}{19.8},beforeskip=11.5pt,afterskip=5pt,aftername=\quad},
+ subsection={format=\raggedright\heiti\bfseries\sz{11.6}{17.5},beforeskip=8.2pt,afterskip=3pt,aftername=\quad}
+}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{6pt}
+\setlength{\bibsep}{1.7pt}
+\renewcommand{\bibfont}{\sz{9.2}{12}}
+\renewcommand{\bibsection}{\section*{参考文献}\phantomsection\addcontentsline{toc}{section}{参考文献}}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,justification=centering,skip=5pt}
+\captionsetup[table]{position=top,skip=5pt}
+\captionsetup[subfigure]{font=small,skip=2pt,justification=centering}
+\newenvironment{plate}{\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}\centering\captionsetup{type=figure}}{\end{minipage}\par\addvspace{6pt}}
+\newenvironment{tabplate}{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\centering\captionsetup{type=table}\sz{9.9}{14}\renewcommand{\arraystretch}{1.13}}{\end{minipage}\par\addvspace{6pt}}
+\newcommand{\panel}[3]{\begin{subfigure}[t]{#1\linewidth}\centering\includegraphics[width=\linewidth]{#2}\caption{#3}\end{subfigure}}
+% Line art palette for the bridge elevation.
+\definecolor{ivory}{gray}{1}
+\definecolor{fern}{gray}{0.30}
+\definecolor{seal}{gray}{0.03}
+\definecolor{sage}{gray}{0.12}
+\definecolor{clay}{gray}{0.77}
+\definecolor{lake}{gray}{0.12}
+
+\begin{document}
+\bodyfont
+\begin{center}
+{\heiti\bfseries\sz{23}{30}云游鼋头渚\par}
+\vspace{7pt}
+{\heiti\sz{14.3}{21}少量素材条件下的 AI 辅助三维景区建模与导览\par}
+\end{center}
+\vspace{8pt}
+\begin{list}{}{\setlength{\leftmargin}{1.4em}\setlength{\rightmargin}{1.4em}\setlength{\topsep}{0pt}\setlength{\parsep}{3.6pt}\setlength{\itemsep}{0pt}}
+\item[]\sz{10}{15.8}
+{\heiti\bfseries 摘\quad 要}\quad
+针对景区实测资料有限、逐株制作植被工作量大的问题，本文以无锡太湖鼋头渚为例，开发浏览器端三维导览原型。系统用开放地图和高程数据约束地形与道路，参照景区春季航拍重建沿堤樱花、山谷混林和滨水石岸。生成式人工智能制作的四组花枝纹理，在一株近景樱树上复用为 870 组花枝贴片，低枝另有 220 朵立体花。原型支持步行、喷气背包飞行和手机定位。九段虚拟步道在两档步长下均可通行，九处起点均可起飞和降落。40 项软件测试全部通过。现场定位误差、景观还原度与建模工时仍需通过实地验证和对照试验评估。
+
+{\heiti\bfseries 关键词}\quad 鼋头渚\quad 生成式人工智能\quad 程序化建模\quad 虚拟游览\quad 景区导览
+\end{list}
+\vspace{5pt}
+
+\section{引言}
+游客在照片中容易认出长春桥的石拱与倒影，却难以据此判断下桥后应沿哪条路去往灯塔。虚拟旅游可以把出行前的目的地体验延伸到路线预习\incite{guttentag}。对鼋头渚这样的滨水园林，游客还需要在步行视角中观察堤岸、门洞和亭台之间的位置关系。
+
+\begin{plate}
+\includegraphics[width=\linewidth]{bridge-0.jpg}
+\caption{长春桥与两岸樱林的水面视角（三维引擎渲染）}\label{fig:hero}
+\end{plate}
+植被的层次化表达和建筑的程序化建模为场景复用提供了基础\incite{deussen,muller}。图~\ref{fig:hero} 中，树冠可以共用花枝纹理，桥面高度和通行边界却需要分别核对。本文据此区分地理数据、生成纹理与可通行几何，讨论少量素材能支撑哪些细节，以及如何验证虚拟路线的连续性。
+
+本文以长春桥和樱花谷为主要案例。前者用于分析桥面形态与角色通行的关系，后者用于量化少量纹理在单株树冠中的复用规模。游客可以在空中俯瞰水岸、降落后沿路漫步，到园后再用手机定位和熟悉的地标辨认方向。
+
+
+\newpage
+\section{研究区域与数据}
+\subsection{场景范围与资料来源}
+研究区域包括鼋头渚半岛、樱花谷、鹿顶山和太湖仙岛。图~\ref{fig:map} 标出九处游览起点，并放大桥区步道。游客可沿堤从长春桥走向具区胜境、清芬屿和湖岬灯塔。太湖仙岛与半岛隔水相望，可直接切换至岛上起点。
+
+\begin{plate}
+\includegraphics[width=.98\linewidth]{atlas.pdf}
+\caption{九处游览起点及虚拟步行路线分布}\label{fig:map}
+\end{plate}
+系统采用 OpenStreetMap 矢量数据\incite{osm}与 Copernicus GLO-30 高程数据\incite{dem}，以卫星影像核对岸线和码头的相对位置\incite{esri}。表~\ref{tab:data} 的计数含选区内部分周边要素。原始高程格网间距约 30\,m，难以表达桥阶和矮岸，需另建局部几何。远山则按 50\,m 间距重采样为 $401\times401$ 的格网，随视距增加降低山脊对比度。该格网仅作湖上远景，不扩展人物通行范围。
+
+\begin{tabplate}
+\caption{输入资料及其在场景建模中的作用}\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+资料类型 & 内容及处理方式 & 模型用途\\
+\midrule
+开放地图 & 19 个水陆多边形、114 条道路折线、150 组建筑轮廓 & 水陆划分、路网及建筑基底\\
+数字高程模型 & 对湖面高程归一化，修整岸边坡度 & 山地与滨水地形\\
+景区实拍 & 对照春季花带、混林、驳岸及楼阁比例\incite{spring,guide} & 校核林相与地标外观\\
+生成式图像 & 将不同疏密和姿态的花枝排入透明图集 & 供程序调用的植被纹理\\
+\bottomrule
+\end{tabularx}
+\end{tabplate}
+
+\subsection{局部坐标换算}
+以长春桥附近为原点，东向为 $x$ 轴正向，南向为 $z$ 轴正向。令 $\lambda$ 和 $\varphi$ 分别为按 WGS84 处理的经度与纬度，输入以度为单位。系统在模型范围内采用局部线性近似，坐标值以米计，
+\begin{equation}
+  x=94\,970\,(\lambda-120.211785),\qquad
+  z=110\,880\,(31.528573-\varphi).
+  \label{eq:projection}
+\end{equation}
+地形、虚拟游客和设备定位点共用这一平面坐标系。高度沿 $y$ 轴表示，以模型湖面为基准。\par
+\begingroup
+\setlength{\parindent}{0pt}
+\vspace{5pt}
+{\sz{8.3}{10.8}\noindent{\heiti 数据署名}\quad © OpenStreetMap contributors, ODbL 1.0. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010--2014 and © Airbus Defence and Space GmbH 2014--2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.\par}
+\endgroup
+
+
+\newpage
+\section{少量素材条件下的三维建模方法}
+\subsection{外观生成与几何构建}
+建模时先确定哪些对象必须逐处核对。桥头、岔路和亲水边界决定行走方向，位置偏差可能改变通行结果。花枝、叶片等重复细节主要影响视觉层次，可用少量图像生成多组实例。图~\ref{fig:process} 给出两类资料在场景中的分工。
+
+\begin{plate}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,semithick,
+ box/.style={draw,minimum height=9.8mm,align=center,inner sep=.8mm,font=\sz{9}{12}},
+ lab/.style={font=\sz{8.6}{10},inner sep=1pt}]
+\node[box,minimum width=35mm] (geo) at (17.5,8) {矢量地图与高程数据};
+\node[box,minimum width=35mm] (tex) at (17.5,-8) {花色与枝形描述};
+\node[box,minimum width=35mm] (mesh) at (62,8) {地形、路网与地标};
+\node[box,minimum width=35mm] (gen) at (62,-8) {AI 生成花枝图集};
+\node[box,minimum width=30mm,minimum height=15mm] (scene) at (104,0) {三维场景组装\\与程序化布置};
+\node[box,minimum width=29mm,minimum height=15mm] (test) at (143,0) {外观核对\\与通行测试};
+\draw[->] (geo) -- (mesh);
+\draw[->] (tex) -- (gen);
+\draw[->] (mesh.east) -| (84,3) -- ([yshift=3mm]scene.west);
+\draw[->] (gen.east) -| (84,-3) -- ([yshift=-3mm]scene.west);
+\draw[->] (scene)--(test);
+\end{tikzpicture}
+\caption{地理约束与生成纹理参与三维建模的流程}\label{fig:process}
+\end{plate}
+
+\subsection{樱树的分层表达}
+以染井吉野为外观参考，在提示词中约束花瓣颜色、花心深浅、花苞比例及枝条走向。ImageGen 生成一张含四组花枝的透明图集。程序沿弯曲的枝干逐段缩小截面，叠加树皮颜色和法线纹理\incite{bark}，再按发枝点的方向布置花枝贴片。贴片沿中脉弯折，以减弱侧视时的平面感。
+\begin{plate}
+\panel{.222}{yoshino.png}{花枝图集}\hfill
+\panel{.246}{01-wood.png}{枝干骨架}\hfill
+\panel{.246}{02-crown.png}{完整树冠}\hfill
+\panel{.246}{03-blossom.png}{低枝局部放大}
+\caption{樱花谷单株模型的输入纹理、几何层次与近景花朵}\label{fig:tree}
+\end{plate}
+图~\ref{fig:tree} 的样株位于模型坐标 $(731,103)$，树高参数为 7.5\,m。程序为主冠分配 793 组花枝贴片，为低枝分配 77 组，再用一个五瓣花网格生成 220 个实例。表~\ref{tab:tree} 给出按生成网格统计的几何构成。花团间留有空隙，便于辨认枝干的分叉。
+
+\begin{tabplate}
+\caption{单株近景樱树的几何构成}\label{tab:tree}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+组成部分 & 构建方式 & 组成数量 & 展开后三角面数\\
+\midrule
+枝干与树皮 & 曲线截面生成网格 & 1 株 & 3\,492\\
+主冠与低枝 & 每组花枝贴片含 4 个三角面 & 870 组 & 3\,480\\
+立体花朵 & 共用含 45 个三角面的花模 & 220 朵 & 9\,900\\
+\midrule
+合计 & & & 16\,872\\
+\bottomrule
+\end{tabular*}
+\noteline{按各实例独立展开后计数。实际渲染时花朵共用网格，贴图内绘制的花朵不参与立体花计数。}
+\end{tabplate}
+
+\subsection{林相、风场与观察距离}
+景区春季航拍\incite{spring}中，长春桥两端的花带沿堤岸延伸，赏樱楼周围则有绿色林冠穿插。模型在桥头保留通透的桥拱视线，在谷地用连续变化的疏密分布安排粉白花群和深浅不同的绿树。近景花瓣以近白为主，花心与花苞保留红色。风场驱动枝梢摆动，落花随风漂移。距视点小于 0.83\,m 的花枝贴片隐去，以便观察立体花朵。林相与花期为春季情景推定，未逐株调查。
+
+\newpage
+\subsection{长春桥的结构与通行边界}
+依据公开实拍\incite{bridge}，长春桥模型两侧各以 33 块楔形石构成拱圈，各设 15 根栏柱。沿桥轴布置 64 排踏步，每排三块错缝石板。图~\ref{fig:profile} 为按模型参数绘制的侧立面。桥头石岸按层错缝砌筑，顶部铺设压顶石，临水面按相对湖面的高度加深颜色，表现石材受潮的痕迹。
+
+\begin{plate}
+\resizebox{.90\linewidth}{!}{\begin{tikzpicture}\input{bridge.tex}\end{tikzpicture}}
+\caption{长春桥模型侧立面与纵向尺寸（单位为米）}\label{fig:profile}
+\end{plate}
+
+设 $s$ 表示沿桥轴到桥心的水平距离，$h$ 表示相对模型湖面的高度，两者以米计。桥面纵向轮廓的基准函数为
+\begin{equation}
+ h(s)=1.46+2.73\left[\cos\left(\frac{\pi s}{19.2}\right)\right]^{1.44},
+ \qquad 0\leq s\leq 9.6 .
+ \label{eq:deck}
+\end{equation}
+由式~\eqref{eq:deck} 可得桥心与桥头的基准高差为 2.73\,m。渲染时保留离散石阶，以表现踏步边缘的明暗变化。人物行走时则在桥面轮廓的基础上沿纵向偏移半级踏步，再补偿脚底高度。行走面高度 $h_{\mathrm{w}}$ 的计算方式为
+\begin{equation}
+ h_{\mathrm{w}}(s)=h\!\left(\max\{0,s-0.15\}\right)+0.024 .
+ \label{eq:walk}
+\end{equation}
+系统依据式~\eqref{eq:walk} 在脚踝和前脚掌处采样桥面高度，通过逆向运动学调整屈膝角度，减轻鞋底与坡面穿插。上述尺寸均为建模参数，未经实地测量。
+
+\begin{plate}
+\panel{.49}{bridge-100.jpg}{拱圈、栏板与倒影}\hfill
+\panel{.49}{walk.jpg}{背负喷气背包步行上桥}
+\caption{长春桥在水面视角与第三人称视角下的呈现}\label{fig:bridge}
+\end{plate}
+
+\subsection{人物运动与碰撞检测}
+系统采用 Microsoft Rocketbox 角色资源\incite{avatar}，保留待机、步行和跑步三套骨骼动作，重新构建头部与颈部。正面纹理由 AI 依据单张人物参考图生成，侧面及后脑轮廓为推定造型。下颌与颈部共用连续网格，颈部下缘跟随衣领的蒙皮顶点运动。
+
+为避免人物在快速移动时越过栏杆，系统将单次位移拆分为长度不超过 0.065\,m 的子步，逐步判断树干、建筑、水域和桥栏边界。在图~\ref{fig:bridge} 的桥面场景中，距桥轴横向超过 1.28\,m 的桥内区域标记为栏侧阻挡区。码头设置独立支撑面，开放水面禁止步行。
+
+\newpage
+\section{步行、飞行与到访定位}
+\subsection{浏览器端交互}
+原型采用 Three.js 和 WebGL 2 渲染。游客可点按方向键、拖动摇杆或选择自动步行。双喷口背包固定在角色上背部，随躯干转动。点按“喷气起飞”后，喷焰随飞行速度和升降状态变化，落地时熄灭。系统依据地形和建筑包围盒避障。若约 18\,m 内无合适落点，人物保持悬停并提示靠岸。
+
+飞越长堤时，内湖与荷池的水面波动较小，桥拱倒影清晰。开阔湖面加大波纹对反射的扰动。两者通过遮蔽程度与模拟水深平滑过渡，水色和波幅均为视觉参数。七桅帆船取景区公布的船长 25\,m、船宽 5.2\,m、最高桅杆 17\,m 作为建模依据\incite{junk}。船体截面、帆形和停泊位置按照片推定。
+
+\begin{plate}
+\begin{subfigure}[t]{.246\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{phone-cruise.jpg}\caption{喷气背包飞行}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.246\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{located.png}\caption{模拟设备定位}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.461\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{gate-75.jpg}\par\vspace{2.2mm}
+\includegraphics[width=\linewidth]{pond-25.jpg}\caption{太湖佳绝处（上）与清芬屿（下）}
+\end{subfigure}
+\caption{手机交互界面、模拟定位结果及沿途地标}\label{fig:mobile}
+\end{plate}
+
+\subsection{虚拟位置与设备位置}
+图~\ref{fig:mobile} 中，地图红点表示虚拟游客的位置。用户主动选择“我的位置”并授权后，网页调用浏览器地理定位接口\incite{geo}，以蓝点标记设备位置，以浅蓝圈绘制接口返回的水平精度半径。两类坐标独立更新，移动虚拟游客不会改变手机定位点。
+
+令 $(x,z)$ 为设备位置经式~\eqref{eq:projection} 换算所得的平面坐标，$(x_j,z_j)$ 为第 $j$ 个候选地标的坐标。系统从 18 个候选地标中选取平面距离最近的一个，计算规则为
+\begin{equation}
+ d_j=\sqrt{(x-x_j)^2+(z-z_j)^2},\qquad j^\ast=\underset{1\leq j\leq18}{\arg\min}\ d_j .
+ \label{eq:nearest}
+\end{equation}
+
+\subsection{模拟定位示例}
+在长春桥北堤选取模拟点，换算后的位置约为 $(7.08,-26.64)$\,m。按式~\eqref{eq:nearest} 计算，最近地标为长春桥，直线距离约 27.57\,m，界面取整为 28\,m。示例将精度半径设为 8\,m，仅用于检查图示与数值能否正确对应。该值无法代表现场手机的定位精度。
+
+网页在设备端处理位置，不保存或上传定位记录。关闭定位提示后即停止跟踪。临水步道存在隔岸相望而通行距离较长的情形，直线距离仅供辨认方位，不能作为步行导航指令。
+
+
+\newpage
+\section{模型统计与测试结果}
+\subsection{虚拟步行路线}
+设第 $i$ 条路线按行走顺序包含 $n_i$ 个节点，节点的平面坐标记为 $(x_{i,k},z_{i,k})$。为统一山地与滨水步道的统计口径，采用相邻节点间水平距离的累加值作为路线长度，
+\begin{equation}
+ L_i=\sum_{k=1}^{n_i-1}\sqrt{(x_{i,k+1}-x_{i,k})^2+(z_{i,k+1}-z_{i,k})^2}.
+ \label{eq:length}
+\end{equation}
+按照式~\eqref{eq:length} 对原型中的九段路线进行统计，结果见表~\ref{tab:routes}。长春桥路线最长，约 250\,m。部分路线共享堤岸步道，且起点可能位于折线内部，统计长度与游客单次行程存在差异。
+\begin{tabplate}
+\caption{各场景预设路线的节点数与水平长度}\label{tab:routes}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrr@{}}
+\toprule
+场景名称 & 节点数 & 长度/m & 场景名称 & 节点数 & 长度/m\\
+\midrule
+长春桥 & 23 & 249.63 & 太湖仙岛 & 6 & 106.26\\
+鼋头渚灯塔 & 7 & 68.59 & 太湖佳绝处 & 12 & 173.42\\
+樱花谷 & 11 & 116.86 & 具区胜境 & 13 & 130.01\\
+鹿顶山 & 6 & 63.28 & 清芬屿 & 15 & 143.99\\
+游船码头 & 4 & 85.17 & {\heiti 合计} & \textbf{97} & \textbf{1\,137.22}\\
+\bottomrule
+\end{tabular*}
+\noteline{合计按未舍入数据计算。各路线独立计数，重合路段重复计入。数值仅用于描述模型规模。}
+\end{tabplate}
+
+\subsection{自动化测试}
+测试基于项目实际的地形、路径和碰撞模型。对每条预设路线，分别按 0.04\,m 和 0.16\,m 的步长推进角色，逐个检查角色能否进入距目标节点 0.26\,m 以内的区域。九段路线在两档步长下均可通行。针对头颈衔接，在两档网格精度下分别执行 240 帧动作更新，检查颈部与衣领接缝连续性。
+
+\begin{tabplate}
+\caption{原型自动化测试的内容与结果}\label{tab:checks}
+\begin{tabularx}{\linewidth}{@{}l X rr@{}}
+\toprule
+类别 & 检查内容 & 测试数 & 通过数\\
+\midrule
+地理与景观 & 坐标与定位、远山、水面分区、浮花及七桅帆船 & 10 & 10\\
+步行与碰撞 & 九段通行、桥面步态、栏杆、水域与障碍物 & 14 & 14\\
+树冠与落花 & 枝干几何、落花漂移与远景剔除 & 2 & 2\\
+角色与动作 & 头部几何、眨眼动作及头颈连续性 & 3 & 3\\
+飞行与姿态 & 九处起降、避障、触控、背包绑定与喷焰 & 11 & 11\\
+\midrule
+合计 & & \textbf{40} & \textbf{40}\\
+\bottomrule
+\end{tabularx}
+\end{tabplate}
+九处起点均能起飞并返回原路面。测试结果见表~\ref{tab:checks}，空中视角见图~\ref{fig:views}。
+\begin{plate}
+\panel{.49}{glide.jpg}{飞越樱花谷与赏樱楼}\hfill
+\panel{.49}{tower-25.jpg}{鼋头渚灯塔与湖岸步道}
+\caption{樱林与湖岬的空中视角}\label{fig:views}
+\end{plate}
+
+\newpage
+\section{讨论与结论}
+\subsection{文旅应用价值}
+游客在花期之外也能漫步樱林。学校组织园林研学时，可以让学生先在模拟场景中找到具区胜境，了解“具区”这一太湖古称，再循曲桥辨认藕花深处亭与诵芬堂。图~\ref{fig:lake} 将北岸码头与太湖仙岛并置，便于游客理解陆路和水路的衔接关系。
+\begin{plate}
+\panel{.49}{boat.jpg}{半岛北岸的游船码头}\hfill
+\panel{.49}{island-0.jpg}{太湖仙岛俯视图}
+\caption{跨湖游览的两处地标，实际航线与班次以景区公告为准}\label{fig:lake}
+\end{plate}
+
+\subsection{适用范围与现场验证方案}
+高程数据约束山形，公开资料提供帆船尺度，照片帮助推定建筑比例、树群与石岸。桥梁尺寸、步道位置及定位精度仍需现场测量。测试不覆盖建筑室内与实时花情。
+
+建议在长春桥至灯塔段试点。将首次到访者随机分为平面图组和三维预览组，比较相同预习时间下的独立到达率、错误转向次数与用时。以桥头、林下和码头控制点为基准，分机型统计定位误差。另选滨水步道，以相同画面标准比较逐项制作与图集复用的工时及返工次数。
+
+\subsection{结论}
+《云游鼋头渚》结合开放地理数据、生成纹理和程序化几何，实现九处景点的步行、喷气飞行与授权定位。单株统计和通行测试验证了纹理复用与虚拟步行的可行性。公开部署前还需现场校准，核验地图合规性及素材授权。\par
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
+

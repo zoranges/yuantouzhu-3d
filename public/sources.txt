@@ -1,0 +1,59 @@
+鼋头渚三维云游 ｜ 资料与许可
+
+岸线、岛屿、道路、建筑轮廓及地标
+© OpenStreetMap contributors, Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://www.openstreetmap.org/#map=16/31.5277/120.2132
+本地矢量数据 data/park.json 按 ODbL 1.0 共享。道路、桥梁和建筑为简化表达。地图仅作景观游览参考。
+原始数据选区为东经 120.16–120.251 度、北纬 31.49–31.55 度。
+岸线和码头相对位置用 Esri World Imagery 目视核对。成品不含卫星图片。
+https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9
+
+地形
+Copernicus DEM GLO-30, N31 E120.
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.
+https://registry.opendata.aws/copernicus-dem/
+本地地形已重采样、调整植被高度偏差，并用开放地图的水陆边界修整。高程相对于模型湖面。
+
+景区背景
+https://en.wikipedia.org/wiki/Yuantouzhu
+
+步行版外观参考
+长春桥、太湖佳绝处及赏樱楼的春季照片
+https://www.chinadiscovery.com/jiangsu/wuxi/yuantouzhu.html
+舒天阁八角三层、四重檐、黄琉璃顶及清芬屿一带实拍
+https://www.meipian.cn/5cz6gsx9
+桥、亭、门坊、灯塔与刻石的分项参考和建模说明见 heritage/references.txt。
+步道、环楼估算路段和三种 Poly Haven CC0 材质来源见 trails/sources.txt。
+实景照片只用于核对外观，没有打包分发。
+
+仿真游客与动作
+Microsoft Rocketbox Avatar Library，Copyright (c) 2020 Microsoft，MIT 许可。
+https://github.com/microsoft/Microsoft-Rocketbox
+人物原始文件与骨骼动作名称见 avatar/SOURCES.txt，许可全文见 avatar/LICENSE.txt。
+人像步行版保留原服装、身体与骨骼动作，头部与颈部在项目中重新建模。
+正面纹理 avatar/front.png 由内置 ImageGen 根据用户提供的角色参考图生成。
+后脑、侧面与被头发遮挡的部分为推定造型。角色形象的授权范围需在对外发布前确认。
+
+材质和字体
+天空与岩石来自 Poly Haven，CC0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/mossy_rock
+水面法线来自 Three.js examples/textures/waternormals.jpg
+https://github.com/mrdoob/three.js
+Ma Shan Zheng 中文书法字形子集，SIL Open Font License 1.1，许可见 OFL.txt。
+樱树皮颜色与法线贴图 Sakura Bark，Charlotte Baglioni，Poly Haven，CC0
+https://polyhaven.com/a/sakura_bark
+https://polyhaven.com/license
+长春桥石面所用的磨损纹理来源见 bridge/sources.txt。
+原始枝叶图集 foliage.png 和四种樱花枝梢图集 yoshino.png 由内置 ImageGen 生成。
+花冠几何、枝干、风动画及落花运动由本项目的程序生成，景点缩略图来自本项目实时三维画面。
+
+Three.js 和 Lucide 的许可见 third-party.txt。
+
+v6 春日景观复核
+景区官网春景和七桅船、码头航拍参照及远山高程处理详见 heritage/lake.txt。
+赏樱楼和灵霄宫的外立面详见 heritage/towers.txt。
+长春桥、清芬屿和灯塔周边的砌岸与层状裸岩详见 heritage/shore.txt。
+景区春季花群分布、染井吉野花色与树形详见 heritage/trees.txt。
